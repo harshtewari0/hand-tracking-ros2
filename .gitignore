@@ -1,0 +1,47 @@
+# ROS2 build artifacts
+build/
+install/
+log/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Python virtual environments
+venv/
+.env/
+
+# Editor files
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.swp
+*.swo
+
+# ROS bag files
+*.db3
+*.bag
+
+# Docker files
+*.tar
+*.img
+
+# Compiled objects
+*.o
+*.so
+
+# Node modules (if any JS tools later)
+node_modules/
+
+# Coverage reports
+coverage/
+
+# MediaPipe temp files
+*.pbtxt
