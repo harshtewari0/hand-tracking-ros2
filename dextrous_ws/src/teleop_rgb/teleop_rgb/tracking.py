@@ -24,7 +24,16 @@ class TrackingNode(Node):
         self.mp_hands = mp.solutions.hands
         self.mp_drawing = mp.solutions.drawing_utils
 
-        self.cap = cv2.VideoCapture(0)
+        # --- UPDATED CAMERA INITIALIZATION ---
+        self.cap = cv2.VideoCapture(0, cv2.CAP_V4L2)
+        
+        # Force MJPEG compression to bypass the WSL bandwidth limit
+        self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
+        
+        # Lower the resolution to keep the data stream light
+        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+        # -------------------------------------
 
         if not self.cap.isOpened():
             raise RuntimeError("Could not open camera")
